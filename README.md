@@ -1,6 +1,6 @@
 # simple-paper
 
-A reusable Codex skill for reading AI/ML and other research papers: intuition, math, methodology, architecture, training, experiments, critique, and reproducibility.
+A reusable Codex skill for reading AI/ML and other research papers: intuition, math, methodology, architecture, training, experiments, critique, reproducibility, and illustrated Markdown notes.
 
 ## Install (macOS / Linux)
 
@@ -33,6 +33,22 @@ Focus on the training algorithm, architecture, and suspected failures.
 $simple-paper https://arxiv.org/pdf/2312.02355
 Save a self-contained Markdown summary for Notion.
 ```
+
+## Review output
+
+By default, each paper gets a separate folder in the current project:
+
+```text
+papers/<paper-title-slug>/
+├── review.md
+└── pictures/
+    ├── figure-01-architecture.png
+    └── figure-02-results.png
+```
+
+The review embeds the paper's relevant original figures using relative Markdown paths, with source and figure/page references. PDF rendering or extraction tools (e.g. PyMuPDF or Poppler) may be needed at review time; the installer does not install these optional tools. If extraction is unavailable, the skill reports missing figures rather than inventing them. Keep the folder together when moving the review; Notion may require uploading local images separately.
+
+For a custom destination, add `Save the review in ./research-notes/` to your invocation. For a text-only response, add `Chat only; do not create files.`
 
 ## Update or remove
 

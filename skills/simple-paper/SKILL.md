@@ -1,6 +1,6 @@
 ---
 name: simple-paper
-description: Read, explain, and critically analyze research papers from URLs, arXiv IDs, PDFs, or local files. Use for paper walkthroughs, mathematical intuition, model architecture, training details, experiment analysis, reproducibility, and research notes.
+description: Read, explain, and critically analyze research papers from URLs, arXiv IDs, PDFs, or local files. Use for paper walkthroughs, mathematical intuition, model architecture, training details, experiment analysis, reproducibility, and illustrated Markdown research notes with locally extracted paper figures.
 ---
 
 # Simple Paper
@@ -51,10 +51,30 @@ Finish with a compact technical reference. Include, where applicable:
 
 Use a table for settings when helpful. Trace values to their source and mark discrepancies or missing information. For non-ML papers, adapt or omit inapplicable training fields rather than forcing them.
 
+## Save each review with original figures
+
+Unless the user requests chat-only output, save every paper review as a Markdown file in its own folder, using the user's destination if specified or `papers/<paper-title-slug>/` relative to the current working directory. For multiple papers, create separate folders. Use a short, filesystem-safe title; add the arXiv ID or another stable identifier if names collide. Do not overwrite unrelated reviews.
+
+```text
+papers/<paper-title-slug>/
+  review.md
+  pictures/
+    figure-01-architecture.png
+    figure-02-method.png
+    figure-03-results.png
+```
+
+- Create `pictures/` even if no figures are available. Save relevant original figures, architecture diagrams, plots, qualitative examples, and visual ablations from the paper, including useful appendix figures. Prioritize all substantive figures needed to explain the review; avoid logos, decorative images, and duplicate panels. Include important tables as Markdown when practical, or image crops if their visual layout is essential.
+- Inspect the original PDF pages visually. Use an available PDF renderer or image extraction tool (for example, PyMuPDF, Poppler, or equivalent). For vector plots, multi-panel figures, or diagrams assembled from multiple elements, render and crop the complete figure from its page at a readable resolution (approximately 200–300 DPI); do not rely only on embedded raster-image extraction. Prefer PNG for diagrams and plots, preserving labels, legends, and axes. Never substitute generated or invented images for original figures.
+- Name images using their original figure number and a descriptive slug, such as `figure-02-training-pipeline.png` or `figure-a03-ablation.png`. Preserve panel labels; identify any crops, and retain enough context for accurate interpretation. Avoid overwriting different images with the same filename.
+- Embed figures beside the relevant explanation in `review.md` using standard relative Markdown links, for example `![Figure 2 — Training pipeline](pictures/figure-02-training-pipeline.png)`. Follow each image with a concise explanation, original figure number, PDF page, and source URL. Paraphrase captions when appropriate and respect the paper's license and applicable reproduction rights. For figures that cannot be reproduced, link to the original and explain them instead.
+- Verify that all referenced local image paths exist, that files open and show the intended figures, and that no temporary files or broken links remain. If the PDF or figure extraction tools are unavailable, still produce the review and `pictures/` folder where filesystem access permits; explicitly report which figures could not be saved and why. Never claim extraction succeeded unless verified.
+- Return the review path, pictures folder path, and a brief summary of saved figures and limitations. For Notion, keep the Markdown and `pictures/` together; import behavior may require separately uploading images. If file creation is unavailable, explain the limitation and provide the review in chat instead.
+
 ## Presentation rules
 
 - Use clear headings, precise explanations, and readable math; define notation before using it.
 - Distinguish author claims, observed evidence, and your own interpretations. Do not overstate causality or novelty.
 - Prioritize understanding and reproducibility over a generic summary.
-- When asked for Notion material or a Markdown artifact, produce a self-contained Markdown document with source links, equations, tables, and no conversational filler.
+- Produce a self-contained Markdown review with source links, equations, tables, embedded local figures, and no conversational filler; follow the output-folder convention above.
 - If no paper or identifier is supplied, ask for it rather than inventing a paper.
